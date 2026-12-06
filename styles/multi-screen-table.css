@@ -1,0 +1,108 @@
+/* ---------- Table devices ---------- */
+body.mst-hide-ui #interface { display: none !important; }
+
+.mst-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #fff;
+  font-family: var(--font-body, sans-serif);
+  text-align: center;
+  touch-action: none;
+}
+.mst-identify {
+  background: rgba(0, 0, 0, 0.65);
+  border: 12px solid var(--mst-color);
+  box-sizing: border-box;
+}
+.mst-identify-number { font-size: min(40vw, 40vh); line-height: 1; font-weight: bold; color: var(--mst-color); }
+.mst-identify-name { font-size: 6vmin; }
+.mst-identify-size { font-size: 3vmin; opacity: 0.8; }
+.mst-identify-hint { font-size: 2.5vmin; opacity: 0.6; }
+
+.mst-calibrate { background: rgba(10, 10, 10, 0.92); }
+.mst-cal-text { max-width: 80vw; font-size: 18px; }
+.mst-cal-card {
+  box-sizing: border-box;
+  border: 2px solid #ffb000;
+  border-radius: 3mm;
+  background: rgba(255, 176, 0, 0.15);
+}
+.mst-cal-ruler {
+  box-sizing: border-box;
+  height: 14px;
+  border: 2px solid #fff;
+  border-top: none;
+  position: relative;
+}
+.mst-cal-ruler span { position: absolute; top: 14px; left: 0; right: 0; font-size: 12px; }
+.mst-cal-value { margin-top: 12px; font-size: 14px; opacity: 0.8; }
+.mst-cal-buttons { display: flex; gap: 12px; }
+.mst-cal-buttons button {
+  min-width: 72px;
+  min-height: 48px;
+  font-size: 20px;
+  color: #fff;
+  background: #333;
+  border: 1px solid #888;
+  border-radius: 6px;
+}
+
+/* ---------- GM layout editor ---------- */
+.mst-editor .window-content { padding: 8px; }
+.mst-editor .mst-root { display: flex; flex-direction: column; gap: 6px; height: 100%; min-height: 0; }
+.mst-editor .mst-hint { margin: 0; font-size: 12px; opacity: 0.85; }
+.mst-editor .mst-toolbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.mst-editor .mst-toolbar button { flex: 0 0 auto; width: auto; }
+.mst-editor .mst-toolbar label { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+.mst-editor .mst-toolbar input[type=number] { width: 64px; }
+.mst-editor .mst-sep { flex: 1; }
+.mst-editor .mst-scene { font-weight: bold; margin-right: 6px; }
+.mst-editor .mst-area {
+  flex: 1 1 55%;
+  min-height: 220px;
+  overflow: auto;
+  border: 1px solid #666;
+  background: #20232a;
+}
+.mst-editor .mst-table {
+  position: relative;
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.08) 1px, transparent 1px);
+}
+.mst-editor .mst-device {
+  position: absolute;
+  box-sizing: border-box;
+  border: 3px solid;
+  border-radius: 2px;
+  background: rgba(90, 130, 210, 0.35);
+  color: #fff;
+  padding: 2px 4px;
+  font-size: 11px;
+  line-height: 1.2;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+.mst-editor .mst-device.dragging { cursor: grabbing; background: rgba(90, 130, 210, 0.6); z-index: 2; }
+.mst-editor .mst-device.offline { opacity: 0.5; }
+.mst-editor .mst-device-num { font-size: 20px; font-weight: bold; }
+.mst-editor .mst-device-name { font-weight: bold; white-space: nowrap; }
+.mst-editor .mst-device-meta { opacity: 0.85; white-space: nowrap; }
+.mst-editor .mst-list-wrap { flex: 0 1 45%; overflow: auto; }
+.mst-editor .mst-list { width: 100%; font-size: 12px; border-collapse: collapse; margin: 0; }
+.mst-editor .mst-list th { text-align: left; white-space: nowrap; }
+.mst-editor .mst-list td { vertical-align: middle; padding: 3px 4px; }
+.mst-editor .mst-list tr.offline { opacity: 0.6; }
+.mst-editor .mst-list input[type=number] { width: 70px; }
+.mst-editor .mst-row-buttons { white-space: nowrap; }
+.mst-editor .mst-row-buttons button { width: 28px; height: 26px; padding: 0; display: inline-flex; justify-content: center; align-items: center; }
+.mst-editor .mst-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+.mst-editor .mst-empty { font-style: italic; }

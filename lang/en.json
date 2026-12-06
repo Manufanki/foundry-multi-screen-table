@@ -1,0 +1,54 @@
+{
+  "MST": {
+    "Controls": { "Editor": "Multi-Screen Table layout" },
+    "Editor": {
+      "Title": "Multi-Screen Table – Layout",
+      "Hint": "Log in on every iPad/phone as its own user. Tick \"On table\" for the devices that form the board and drag them so they match how they lie on the table. Use the diagonal or \"Calibrate\" to get the physical size right.",
+      "Refresh": "Refresh devices",
+      "IdentifyAll": "Identify all",
+      "ZoomIn": "Zoom in",
+      "ZoomOut": "Zoom out",
+      "GridNow": "1 grid square = {mm} mm",
+      "Fit": "Fit scene to table",
+      "Center": "Center on my view",
+      "GridSize": "Grid square",
+      "ApplyGrid": "Apply size",
+      "NoDevices": "No devices yet. Open Foundry on the devices and click \"Refresh devices\".",
+      "Online": "online",
+      "Offline": "offline",
+      "Identify": "Show number on device",
+      "Calibrate": "Calibrate on device (credit card)",
+      "Remove": "Forget device",
+      "Col": {
+        "Device": "Device",
+        "Screen": "Viewport",
+        "Aspect": "Aspect ratio",
+        "Size": "Size",
+        "Diagonal": "Screen diagonal",
+        "Ppmm": "px/mm",
+        "Bezel": "Bezel mm",
+        "OnTable": "On table",
+        "HideUI": "Hide UI"
+      }
+    },
+    "Overlay": {
+      "TapToClose": "Tap to close",
+      "CalibrateHint": "Hold a credit card or ID card against the screen and adjust until the orange box has exactly the same size.",
+      "Cancel": "Cancel",
+      "Save": "Save"
+    },
+    "Notify": {
+      "GMOnly": "Only the GM can edit the table layout.",
+      "NoTable": "Multi-Screen Table: no device is placed on the table yet, or there is no scene.",
+      "OtherScene": "Multi-Screen Table: view the scene that is shown on the table first.",
+      "NoGM": "Multi-Screen Table: a GM must be connected to move a token you do not own."
+    },
+    "Settings": {
+      "Editor": { "Name": "Table layout", "Label": "Open layout editor", "Hint": "Arrange the connected devices on the table." },
+      "MmPerGrid": { "Name": "Physical grid size (mm)", "Hint": "Size of one grid square on the table used by \"Apply size\". 25.4 mm = 1 inch, fits standard miniatures." },
+      "HandoffWindow": { "Name": "Token handoff time (ms)", "Hint": "After a token is dropped at the edge of a device, a touch on a neighbouring device within this time continues the drag." },
+      "HandoffRadius": { "Name": "Token handoff distance (mm)", "Hint": "How close (on the table) the touch on the neighbouring device must be to the point where the token left the first device." },
+      "DisableEdgePan": { "Name": "No edge panning on table devices", "Hint": "Stops the map from scrolling when a token is dragged to the edge of a table device." }
+    }
+  }
+}
