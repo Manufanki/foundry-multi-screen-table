@@ -46,12 +46,24 @@ export function registerSettings(getDevice) {
     default: 60
   });
 
-  game.settings.register(MODULE_ID, "disableEdgePan", {
-    name: "MST.Settings.DisableEdgePan.Name",
-    hint: "MST.Settings.DisableEdgePan.Hint",
+  game.settings.register(MODULE_ID, "edgePan", {
+    name: "MST.Settings.EdgePan.Name",
+    hint: "MST.Settings.EdgePan.Hint",
     scope: "world",
     config: true,
-    type: Boolean,
-    default: true
+    type: String,
+    choices: {
+      table: "MST.Settings.EdgePan.Table",
+      touch: "MST.Settings.EdgePan.Touch",
+      foundry: "MST.Settings.EdgePan.Foundry"
+    },
+    default: "table"
+  });
+
+  game.settings.register(MODULE_ID, "ownershipBackup", {
+    scope: "world",
+    config: false,
+    type: Object,
+    default: {}
   });
 }

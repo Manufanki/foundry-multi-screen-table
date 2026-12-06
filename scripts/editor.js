@@ -94,6 +94,9 @@ export class LayoutEditor extends ApplicationV2 {
       <div class="mst-toolbar">
         <button type="button" data-action="refresh"><i class="fa-solid fa-rotate"></i> ${t("Editor.Refresh")}</button>
         <button type="button" data-action="identifyAll"><i class="fa-solid fa-hashtag"></i> ${t("Editor.IdentifyAll")}</button>
+        <label>${t("Editor.Rights")}
+          <select name="rightsSource">${this.#rightsOptions(entries)}</select>
+        </label>
         <span class="mst-sep"></span>
         <button type="button" data-action="zoomOut" title="${t("Editor.ZoomOut")}"><i class="fa-solid fa-magnifying-glass-minus"></i></button>
         <button type="button" data-action="zoomIn" title="${t("Editor.ZoomIn")}"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
@@ -138,6 +141,19 @@ export class LayoutEditor extends ApplicationV2 {
     const scroll = area ? { left: area.scrollLeft, top: area.scrollTop } : null;
     content.replaceChildren(result);
     if ( scroll ) Object.assign(result.querySelector(".mst-area"), { scrollLeft: scroll.left, scrollTop: scroll.top });
+  }
+
+  /** Choices for the rights table devices get: all player characters, a template user, or nothing. */
+  #rightsOptions(entries) {
+    const current = this.work.rightsSource ?? "players";
+    const onTable = new Set(entries.filter(e => e.d.enabled).map(e => e.id));
+    const option = (value, label) => `<option value="${esc(value)}" ${value === current ? "selected" : ""}>${esc(label)}</option>`;
+    const users = game.users.filter(u => !u.isGM && (!onTable.has(u.id) || u.id === current));
+    return [
+      option("players", t("Editor.RightsPlayers")),
+      ...users.map(u => option(u.id, t("Editor.RightsCopy", { name: u.name }))),
+      option("none", t("Editor.RightsNone"))
+    ].join("");
   }
 
   #deviceElement({ id, d, user, r }, zoom, number) {
@@ -214,6 +230,10 @@ export class LayoutEditor extends ApplicationV2 {
 
     root.addEventListener("change", event => {
       const input = event.target;
+      if ( input.name === "rightsSource" ) {
+        this.work.rightsSource = input.value;
+        return this.#save();
+      }
       const id = input.closest("tr")?.dataset.id;
       const d = id && this.work.devices[id];
       if ( !d ) return;

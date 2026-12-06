@@ -2,6 +2,7 @@ import { MODULE_ID, t } from "./constants.js";
 import { registerSettings } from "./settings.js";
 import { TableDevice } from "./device.js";
 import { LayoutEditor } from "./editor.js";
+import { OwnershipSync } from "./ownership.js";
 
 let device = null;
 
@@ -9,8 +10,11 @@ Hooks.once("init", () => {
   device = new TableDevice();
   registerSettings(() => device);
   device.install();
+  const ownership = new OwnershipSync();
+  ownership.install();
   game.modules.get(MODULE_ID).api = {
     device,
+    ownership,
     openEditor: () => LayoutEditor.open(),
     LayoutEditor
   };

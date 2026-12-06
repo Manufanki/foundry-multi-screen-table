@@ -106,3 +106,4 @@ body.mst-hide-ui #interface { display: none !important; }
 .mst-editor .mst-row-buttons button { width: 28px; height: 26px; padding: 0; display: inline-flex; justify-content: center; align-items: center; }
 .mst-editor .mst-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
 .mst-editor .mst-empty { font-style: italic; }
+.mst-editor .mst-toolbar select { width: auto; max-width: 260px; }

@@ -1,6 +1,8 @@
 {
   "MST": {
-    "Controls": { "Editor": "Multi-Screen Table layout" },
+    "Controls": {
+      "Editor": "Multi-Screen Table layout"
+    },
     "Editor": {
       "Title": "Multi-Screen Table – Layout",
       "Hint": "Log in on every iPad/phone as its own user. Tick \"On table\" for the devices that form the board and drag them so they match how they lie on the table. Use the diagonal or \"Calibrate\" to get the physical size right.",
@@ -29,7 +31,11 @@
         "Bezel": "Bezel mm",
         "OnTable": "On table",
         "HideUI": "Hide UI"
-      }
+      },
+      "Rights": "Rights of table devices",
+      "RightsPlayers": "Owner of all player characters",
+      "RightsCopy": "Same as user: {name}",
+      "RightsNone": "Don't change"
     },
     "Overlay": {
       "TapToClose": "Tap to close",
@@ -44,11 +50,30 @@
       "NoGM": "Multi-Screen Table: a GM must be connected to move a token you do not own."
     },
     "Settings": {
-      "Editor": { "Name": "Table layout", "Label": "Open layout editor", "Hint": "Arrange the connected devices on the table." },
-      "MmPerGrid": { "Name": "Physical grid size (mm)", "Hint": "Size of one grid square on the table used by \"Apply size\". 25.4 mm = 1 inch, fits standard miniatures." },
-      "HandoffWindow": { "Name": "Token handoff time (ms)", "Hint": "After a token is dropped at the edge of a device, a touch on a neighbouring device within this time continues the drag." },
-      "HandoffRadius": { "Name": "Token handoff distance (mm)", "Hint": "How close (on the table) the touch on the neighbouring device must be to the point where the token left the first device." },
-      "DisableEdgePan": { "Name": "No edge panning on table devices", "Hint": "Stops the map from scrolling when a token is dragged to the edge of a table device." }
+      "Editor": {
+        "Name": "Table layout",
+        "Label": "Open layout editor",
+        "Hint": "Arrange the connected devices on the table."
+      },
+      "MmPerGrid": {
+        "Name": "Physical grid size (mm)",
+        "Hint": "Size of one grid square on the table used by \"Apply size\". 25.4 mm = 1 inch, fits standard miniatures."
+      },
+      "HandoffWindow": {
+        "Name": "Token handoff time (ms)",
+        "Hint": "After a token is dropped at the edge of a device, a touch on a neighbouring device within this time continues the drag."
+      },
+      "HandoffRadius": {
+        "Name": "Token handoff distance (mm)",
+        "Hint": "How close (on the table) the touch on the neighbouring device must be to the point where the token left the first device."
+      },
+      "EdgePan": {
+        "Name": "Scroll map at the screen edge while dragging",
+        "Hint": "Foundry scrolls the map when you drag something to the edge of the screen. On the table this interferes with dragging tokens to the next device.",
+        "Table": "Off on table devices",
+        "Touch": "Off on all touch devices",
+        "Foundry": "Always on (Foundry default)"
+      }
     }
   }
 }

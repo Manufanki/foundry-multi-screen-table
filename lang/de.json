@@ -1,6 +1,8 @@
 {
   "MST": {
-    "Controls": { "Editor": "Multi-Screen-Tisch Layout" },
+    "Controls": {
+      "Editor": "Multi-Screen-Tisch Layout"
+    },
     "Editor": {
       "Title": "Multi-Screen-Tisch – Layout",
       "Hint": "Melde dich auf jedem iPad/Handy als eigener Benutzer an. Hake \"Auf Tisch\" für die Geräte an, die das Spielbrett bilden, und ziehe sie so, wie sie auf dem Tisch liegen. Über die Diagonale oder \"Kalibrieren\" stimmt die physische Größe.",
@@ -29,7 +31,11 @@
         "Bezel": "Rand mm",
         "OnTable": "Auf Tisch",
         "HideUI": "UI ausblenden"
-      }
+      },
+      "Rights": "Rechte der Tisch-Geräte",
+      "RightsPlayers": "Besitzer aller Spielercharaktere",
+      "RightsCopy": "Wie Benutzer: {name}",
+      "RightsNone": "Nicht ändern"
     },
     "Overlay": {
       "TapToClose": "Tippen zum Schließen",
@@ -44,11 +50,30 @@
       "NoGM": "Multi-Screen-Tisch: Ein SL muss verbunden sein, um ein fremdes Token zu bewegen."
     },
     "Settings": {
-      "Editor": { "Name": "Tisch-Layout", "Label": "Layout-Editor öffnen", "Hint": "Ordne die verbundenen Geräte auf dem Tisch an." },
-      "MmPerGrid": { "Name": "Physische Feldgröße (mm)", "Hint": "Größe eines Rasterfelds auf dem Tisch für \"Größe anwenden\". 25,4 mm = 1 Zoll, passt für Standard-Miniaturen." },
-      "HandoffWindow": { "Name": "Token-Übergabezeit (ms)", "Hint": "Wird ein Token am Rand eines Geräts losgelassen, setzt eine Berührung auf dem Nachbargerät innerhalb dieser Zeit das Ziehen fort." },
-      "HandoffRadius": { "Name": "Token-Übergabeabstand (mm)", "Hint": "Wie nah (auf dem Tisch) die Berührung auf dem Nachbargerät an der Stelle sein muss, an der das Token das erste Gerät verlassen hat." },
-      "DisableEdgePan": { "Name": "Kein Rand-Scrollen auf Tisch-Geräten", "Hint": "Verhindert, dass die Karte scrollt, wenn ein Token an den Rand eines Tisch-Geräts gezogen wird." }
+      "Editor": {
+        "Name": "Tisch-Layout",
+        "Label": "Layout-Editor öffnen",
+        "Hint": "Ordne die verbundenen Geräte auf dem Tisch an."
+      },
+      "MmPerGrid": {
+        "Name": "Physische Feldgröße (mm)",
+        "Hint": "Größe eines Rasterfelds auf dem Tisch für \"Größe anwenden\". 25,4 mm = 1 Zoll, passt für Standard-Miniaturen."
+      },
+      "HandoffWindow": {
+        "Name": "Token-Übergabezeit (ms)",
+        "Hint": "Wird ein Token am Rand eines Geräts losgelassen, setzt eine Berührung auf dem Nachbargerät innerhalb dieser Zeit das Ziehen fort."
+      },
+      "HandoffRadius": {
+        "Name": "Token-Übergabeabstand (mm)",
+        "Hint": "Wie nah (auf dem Tisch) die Berührung auf dem Nachbargerät an der Stelle sein muss, an der das Token das erste Gerät verlassen hat."
+      },
+      "EdgePan": {
+        "Name": "Karte am Bildschirmrand beim Ziehen scrollen",
+        "Hint": "Foundry scrollt die Karte, wenn man etwas an den Bildschirmrand zieht. Auf dem Tisch stört das beim Ziehen von Tokens auf das nächste Gerät.",
+        "Table": "Aus auf Tisch-Geräten",
+        "Touch": "Aus auf allen Touch-Geräten",
+        "Foundry": "Immer an (Foundry-Standard)"
+      }
     }
   }
 }

@@ -54,6 +54,14 @@ export class TableDevice {
     return this.isEnabled() && !!canvas?.ready && !!canvas.scene;
   }
 
+  /** Whether Foundry's automatic panning at the screen edge (while dragging) is switched off here. */
+  edgePanDisabled() {
+    const mode = game.settings.get(MODULE_ID, "edgePan");
+    if ( mode === "foundry" ) return false;
+    if ( mode === "touch" && (navigator.maxTouchPoints || 0) > 0 ) return true;
+    return this.isEnabled();
+  }
+
   myOrder() {
     return L.deviceOrder(this.layout, game.user.id);
   }
@@ -111,7 +119,7 @@ export class TableDevice {
     // Disable the automatic panning when a token is dragged near the edge of the screen.
     const edgePan = proto._onDragCanvasPan;
     proto._onDragCanvasPan = function(event) {
-      if ( self.isActive() && game.settings.get(MODULE_ID, "disableEdgePan") ) return;
+      if ( self.edgePanDisabled() ) return;
       return edgePan.call(this, event);
     };
 

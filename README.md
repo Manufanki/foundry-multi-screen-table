@@ -28,12 +28,22 @@ https://github.com/Manufanki/foundry-multi-screen-table/releases/latest/download
 6. Enter the **bezel** width (mm) of each device and drag the rectangles until they match the real arrangement. Edges snap together and leave room for both bezels.
 7. Use **Fit scene to table**, **Center on my view** or **Apply size** (for example 25.4 mm = 1 inch per grid square for miniatures) to set the board view. Tick **Hide UI** to give a device a clean board without the Foundry interface.
 
+## Rights of table devices
+
+When you tick **On table**, the module gives that device's user the rights it needs. It remembers the user's previous rights and restores them when you untick the box. Choose the rights in the editor under **Rights of table devices**:
+
+* **Owner of all player characters** (default): the device owns every actor that a player owns, so it can move the party's tokens and sees through their eyes.
+* **Same as user: …**: copy the ownership of one "template" user. Set the rights on that user once, and every table device follows, including later changes.
+* **Don't change**: manage rights yourself.
+
+The rights are kept in sync while a device is on the table (for example when you create a new character). GM users are never changed.
+
 ## How it works
 
 * The shared state is a *table view* `{x, y, k}`: the scene point at table position (0 mm, 0 mm) and the number of scene pixels per millimetre. Each device turns it into its own `canvas.pan()` using its position and calibration from the layout. Devices on the table are not clamped to the scene bounds, so the slices never drift apart.
 * Any pan/zoom on a table device (Touch VTT gestures, mouse wheel, Lock View "set view", pings) is converted back into a table view and broadcast. If several devices change the view at the same moment, the GM wins, then the device closest to the top-left of the table.
 * **Lock View**: locks still stop players from panning or zooming on the devices. Views that come from the table (another device or the GM) are applied even while a device is locked. When the GM changes one device's view with Lock View (set view, viewbox), the whole board follows.
-* **Token across devices**: touchscreens cannot follow a finger across the bezel, so the drag is handed over. Drop the token at the edge of device A (Foundry moves it there). If you touch device B near that spot within 2.5 s, the drag continues on B, and on release the token moves there. You can chain this across more devices. A player who does not own the token can still finish a handover; the GM client makes the move, so a GM must be connected. Edge auto-scrolling while dragging is turned off on table devices.
+* **Token across devices**: touchscreens cannot follow a finger across the bezel, so the drag is handed over. Drop the token at the edge of device A (Foundry moves it there). If you touch device B near that spot within 2.5 s, the drag continues on B, and on release the token moves there. You can chain this across more devices. A player who does not own the token can still finish a handover; the GM client makes the move, so a GM must be connected. Foundry's automatic map scrolling at the screen edge while dragging is turned off on table devices (setting: off on table devices / off on all touch devices / Foundry default).
 
 ## Settings
 
@@ -42,7 +52,7 @@ https://github.com/Manufanki/foundry-multi-screen-table/releases/latest/download
 | Physical grid size (mm) | 25.4 | Size used by "Apply size" |
 | Token handoff time (ms) | 2500 | Time to continue a drag on the next device |
 | Token handoff distance (mm) | 60 | Maximum distance between where the token left device A and the touch on device B |
-| No edge panning on table devices | on | Stops the map scrolling when dragging to an edge |
+| Scroll map at the screen edge while dragging | off on table devices | Stops the map scrolling when a token is dragged to an edge |
 
 ## Known limitations
 
