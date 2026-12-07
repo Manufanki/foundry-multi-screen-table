@@ -123,6 +123,15 @@ export class TableDevice {
       return edgePan.call(this, event);
     };
 
+    // Foundry pans to a controlled token when it moves off-screen. On the table the token simply moved to
+    // another device, so this jump would drag the whole board along.
+    const tokenProto = foundry.canvas.placeables.Token.prototype;
+    const onUpdate = tokenProto._onUpdate;
+    tokenProto._onUpdate = function(changed, options, userId) {
+      if ( self.isActive() && changed && (("x" in changed) || ("y" in changed)) ) options = { ...options, pan: false };
+      return onUpdate.call(this, changed, options, userId);
+    };
+
     Hooks.on("canvasPan", () => this.onLocalPan());
     Hooks.on("canvasReady", () => this.onCanvasReady());
     Hooks.on("canvasTearDown", () => this.cancelDrag());

@@ -2,7 +2,7 @@
   "id": "multi-screen-table",
   "title": "Multi-Screen Table",
   "description": "Combine several touch devices (iPads, tablets, phones) lying on a table into one large, continuous game board. The GM arranges the devices in a layout editor; every device renders its own slice of the map, pan/zoom stays in sync and tokens can be dragged across device borders. Works alongside Touch VTT and Lock View.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "authors": [
     {
       "name": "Manufanki",
@@ -11,7 +11,7 @@
   ],
   "url": "https://github.com/Manufanki/foundry-multi-screen-table",
   "manifest": "https://github.com/Manufanki/foundry-multi-screen-table/releases/latest/download/module.json",
-  "download": "https://github.com/Manufanki/foundry-multi-screen-table/releases/download/v0.2.0/module.zip",
+  "download": "https://github.com/Manufanki/foundry-multi-screen-table/releases/download/v0.2.1/module.zip",
   "bugs": "https://github.com/Manufanki/foundry-multi-screen-table/issues",
   "compatibility": {
     "minimum": "13",
