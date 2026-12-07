@@ -1,13 +1,12 @@
 import { MODULE_ID, SOCKET, LAYOUT_HOOK, t } from "./constants.js";
 import * as L from "./layout.js";
 import { showIdentify, showCalibrate } from "./overlays.js";
+import { TokenHandoff } from "./handoff.js";
 
 /** Within this window (ms) a view from a lower-priority device is ignored after a higher-priority one. */
 const CONFLICT_MS = 400;
 /** Minimum time between two view broadcasts of one device (ms). */
 const BROADCAST_MS = 40;
-/** How far from the screen edge (mm) a token drop counts as "leaving the device". */
-const EDGE_MM = 15;
 /** Priority of views set by the GM (lower wins). */
 const GM_ORDER = -1;
 
@@ -24,9 +23,6 @@ export class TableDevice {
   lastAccept = { time: 0, order: Infinity };
   applying = false;
   syncing = false;
-  handoff = null;
-  drag = null;
-  recentHandoffs = new Map();
   #ready = false;
   #lastSent = 0;
   #sendTimer = null;
@@ -101,6 +97,8 @@ export class TableDevice {
 
   /** Called in the init hook. */
   install() {
+    this.handoff = new TokenHandoff(this);
+    this.handoff.install();
     const self = this;
     const proto = foundry.canvas.Canvas.prototype;
 
@@ -134,21 +132,8 @@ export class TableDevice {
 
     Hooks.on("canvasPan", () => this.onLocalPan());
     Hooks.on("canvasReady", () => this.onCanvasReady());
-    Hooks.on("canvasTearDown", () => this.cancelDrag());
 
     window.addEventListener("resize", () => this.onResize());
-    const opts = { capture: true, passive: false };
-    window.addEventListener("pointerdown", e => this.onPointerDown(e), opts);
-    window.addEventListener("pointermove", e => this.onPointerMove(e), opts);
-    window.addEventListener("pointerup", e => this.onPointerUp(e, false), opts);
-    window.addEventListener("pointercancel", e => this.onPointerUp(e, true), opts);
-    for ( const type of ["touchstart", "touchmove", "touchend", "touchcancel"] ) {
-      window.addEventListener(type, e => {
-        if ( !this.drag ) return;
-        e.stopImmediatePropagation();
-        if ( e.cancelable ) e.preventDefault();
-      }, opts);
-    }
   }
 
   /** Called in the ready hook. */
@@ -241,8 +226,7 @@ export class TableDevice {
 
   onCanvasReady() {
     if ( !this.#ready ) return;
-    this.cancelDrag();
-    this.handoff = null;
+    this.handoff.reset();
     this.lastAccept = { time: 0, order: Infinity };
     if ( this.isActive() ) this.startSync();
   }
@@ -428,134 +412,6 @@ export class TableDevice {
   }
 
   /* -------------------------------------------- */
-  /*  Token handoff between devices               */
-  /* -------------------------------------------- */
-
-  /** If the pointer was released close to the screen edge, offer the token to the neighbouring devices. */
-  maybeHandoff(event, tokenId) {
-    const r = this.myRect();
-    const margin = Math.max(24, EDGE_MM * r.ppmm);
-    const { clientX: cx, clientY: cy } = event;
-    const nearEdge = (cx < margin) || (cy < margin) || (cx > window.innerWidth - margin) || (cy > window.innerHeight - margin);
-    if ( !nearEdge ) return false;
-    const point = canvas.canvasCoordinatesFromClient({ x: cx, y: cy });
-    this.emit({ type: "handoff", sceneId: canvas.scene.id, tokenId, point: { x: point.x, y: point.y } });
-    return true;
-  }
-
-  onHandoff(msg) {
-    if ( game.user.isGM && this.layout.devices?.[msg.from]?.enabled ) this.recentHandoffs.set(msg.tokenId, performance.now());
-    if ( !this.isActive() || (canvas.scene.id !== msg.sceneId) ) return;
-    const windowMs = game.settings.get(MODULE_ID, "handoffWindow");
-    this.handoff = { tokenId: msg.tokenId, point: msg.point, expires: performance.now() + windowMs };
-  }
-
-  onPointerDown(event) {
-    if ( this.drag || !this.handoff ) return;
-    if ( performance.now() > this.handoff.expires ) {
-      this.handoff = null;
-      return;
-    }
-    if ( !this.isActive() || (event.button !== 0) || !(event.target instanceof HTMLCanvasElement) ) return;
-    const token = canvas.tokens?.get(this.handoff.tokenId);
-    if ( !token ) return;
-    const p = canvas.canvasCoordinatesFromClient({ x: event.clientX, y: event.clientY });
-    const k = this.myRect().ppmm / canvas.stage.scale.x;
-    const distMm = Math.hypot(p.x - this.handoff.point.x, p.y - this.handoff.point.y) / k;
-    if ( distMm > game.settings.get(MODULE_ID, "handoffRadius") ) return;
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    this.startDrag(token, event.pointerId, p);
-  }
-
-  onPointerMove(event) {
-    if ( !this.drag || (event.pointerId !== this.drag.pointerId) ) return;
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    const p = canvas.canvasCoordinatesFromClient({ x: event.clientX, y: event.clientY });
-    this.drag.point = p;
-    this.drag.ghost.position.set(p.x, p.y);
-  }
-
-  onPointerUp(event, cancelled) {
-    if ( this.drag ) {
-      if ( event.pointerId !== this.drag.pointerId ) return;
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      return this.finishDrag(event, cancelled);
-    }
-    // A normal Foundry token drag on this device ends near the edge -> hand it over.
-    if ( cancelled || !this.isActive() ) return;
-    const dragged = canvas.tokens?._draggedToken;
-    if ( dragged?.document ) this.maybeHandoff(event, dragged.document.id);
-  }
-
-  /** Continue a handed-over token drag on this device with a lightweight preview. */
-  startDrag(token, pointerId, point) {
-    this.handoff = null;
-    const ghost = new PIXI.Container();
-    const w = token.w, h = token.h;
-    const texture = token.texture ?? token.mesh?.texture;
-    if ( texture ) {
-      const sprite = new PIXI.Sprite(texture);
-      sprite.anchor.set(0.5);
-      sprite.width = w;
-      sprite.height = h;
-      ghost.addChild(sprite);
-    }
-    const ring = new PIXI.Graphics();
-    ring.lineStyle(Math.max(2, w / 30), foundry.utils.Color.from(game.user.color).valueOf(), 1);
-    ring.drawRoundedRect(-w / 2, -h / 2, w, h, Math.min(w, h) / 8);
-    ghost.addChild(ring);
-    ghost.alpha = 0.8;
-    ghost.position.set(point.x, point.y);
-    canvas.controls.addChild(ghost);
-    this.drag = { token, ghost, pointerId, point };
-  }
-
-  finishDrag(event, cancelled) {
-    const { token, ghost, point } = this.drag;
-    this.drag = null;
-    ghost.destroy({ children: true });
-    if ( cancelled || !token?.document || token.destroyed ) return;
-    let position = { x: point.x - token.w / 2, y: point.y - token.h / 2 };
-    if ( !event.shiftKey ) {
-      try {
-        position = token.getSnappedPosition(position);
-      } catch(err) {
-        console.warn(`${MODULE_ID} | Could not snap token position`, err);
-      }
-    }
-    this.maybeHandoff(event, token.document.id);
-    this.commitMove(token.document, position);
-  }
-
-  cancelDrag() {
-    if ( !this.drag ) return;
-    try {
-      this.drag.ghost.destroy({ children: true });
-    } catch(err) { /* canvas already gone */ }
-    this.drag = null;
-  }
-
-  async commitMove(doc, position) {
-    const update = { x: Math.round(position.x), y: Math.round(position.y) };
-    if ( doc.canUserModify(game.user, "update") ) return doc.update(update);
-    if ( !game.users.activeGM ) return ui.notifications.warn(t("Notify.NoGM"));
-    this.emit({ type: "moveToken", sceneId: doc.parent.id, tokenId: doc.id, ...update });
-  }
-
-  /** GM: move a token for a table device that does not own it (only right after a handoff). */
-  onMoveToken(msg) {
-    if ( !game.user.isActiveGM ) return;
-    if ( !this.layout.devices?.[msg.from]?.enabled ) return;
-    const handedOver = this.recentHandoffs.get(msg.tokenId);
-    if ( !handedOver || (performance.now() - handedOver > 60000) ) return;
-    const doc = game.scenes.get(msg.sceneId)?.tokens.get(msg.tokenId);
-    if ( doc && Number.isFinite(msg.x) && Number.isFinite(msg.y) ) doc.update({ x: msg.x, y: msg.y });
-  }
-
-  /* -------------------------------------------- */
   /*  Socket                                      */
   /* -------------------------------------------- */
 
@@ -583,9 +439,13 @@ export class TableDevice {
         if ( game.user.isActiveGM && (msg.ppmm > 0) ) this.setDeviceValues(msg.from, { ppmm: msg.ppmm });
         return;
       case "handoff":
-        return this.onHandoff(msg);
+        return this.handoff.onHandoff(msg);
+      case "carryTake":
+        return this.handoff.onCarryTake(msg);
+      case "carryEnd":
+        return this.handoff.onCarryEnd(msg);
       case "moveToken":
-        return this.onMoveToken(msg);
+        return this.handoff.onMoveToken(msg);
     }
   }
 

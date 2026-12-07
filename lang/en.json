@@ -61,7 +61,7 @@
       },
       "HandoffWindow": {
         "Name": "Token handoff time (ms)",
-        "Hint": "After a token is dropped at the edge of a device, a touch on a neighbouring device within this time continues the drag."
+        "Hint": "A token released at the edge of a device is held this long. If a neighbouring device is touched near that point in time, the drag continues there; otherwise the movement is applied."
       },
       "HandoffRadius": {
         "Name": "Token handoff distance (mm)",

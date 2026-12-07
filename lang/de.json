@@ -61,7 +61,7 @@
       },
       "HandoffWindow": {
         "Name": "Token-Übergabezeit (ms)",
-        "Hint": "Wird ein Token am Rand eines Geräts losgelassen, setzt eine Berührung auf dem Nachbargerät innerhalb dieser Zeit das Ziehen fort."
+        "Hint": "Ein am Rand eines Geräts losgelassenes Token wird so lange gehalten. Wird in dieser Zeit ein Nachbargerät nahe dieser Stelle berührt, geht das Ziehen dort weiter; sonst wird die Bewegung ausgeführt."
       },
       "HandoffRadius": {
         "Name": "Token-Übergabeabstand (mm)",
